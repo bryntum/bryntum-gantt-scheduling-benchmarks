@@ -1,0 +1,85 @@
+@import "@bryntum/gantt/fontawesome/css/fontawesome.css";
+@import "@bryntum/gantt/fontawesome/css/solid.css";
+@import "@bryntum/gantt/gantt.css";
+@import "@bryntum/gantt/svalbard-light.css";
+
+body, html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', 'Helvetica Neue', Arial, Helvetica, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+#header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: #f0f0f0;
+  border-bottom: 1px solid #ccc;
+}
+
+#header h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+#header select {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  min-width: 320px;
+}
+
+#description {
+  flex: 1;
+  font-size: 12px;
+  color: #666;
+}
+
+#instructions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: #fff8df;
+  border-bottom: 1px solid #e1d095;
+  color: #403712;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+#instructions strong {
+  flex: 0 0 auto;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #6b5713;
+}
+
+#container {
+  flex: 1 1 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.b-widget {
+  font-family: 'Poppins', sans-serif;
+}
