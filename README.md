@@ -1,10 +1,11 @@
 # Gantt scheduling-correctness benchmark
 
-There's one Vite app per React Gantt. Each has the same 13 scheduling scenarios, and each scenario renders the same data in both products.
+There's one Vite app per React Gantt. Each has the same 14 scheduling scenarios, and each scenario renders the same data in both products.
 
 ## Structure
 
 ```
+gantt-comparison/
 ├── bryntum/ — Bryntum React Gantt app
 └── svar/    — SVAR Pro React Gantt app
 ```
@@ -21,13 +22,13 @@ npm test
 
 The test verifies that:
 
-- all 13 article scenarios exist in the expected order
+- all 14 article scenarios exist in the expected order
 - every scenario renders the project with child tasks
 - dependency links point at real tasks and use valid link types
 - the Bryntum adapter preserves the same rows and has date-pinning enabled
 - the SVAR adapter preserves the same rows and has forward auto-scheduling enabled
 
-## The 13 scenarios
+## The 14 scenarios
 
 | # | Scenario | Capability tested |
 |---|---|---|
@@ -44,11 +45,10 @@ The test verifies that:
 | 11 | Conflict handling | Circular / invalid link handling |
 | 12 | Lunch break | Intra-day calendar intervals |
 | 13 | Effort-driven scheduling | FixedEffort mode, effort field |
+| 14 | Inactive tasks | Excluding a task from scheduling but keeping it in plan |
 
 ## Running both apps
-
 Run the following commands in your terminal:
-
 ```bash
 # Terminal 1
 cd bryntum

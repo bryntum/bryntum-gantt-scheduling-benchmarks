@@ -9,15 +9,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@svar-ui/trial-gantt-store": "2.6.2",
-    "@svar-ui/trial-react-gantt": "2.6.1",
-    "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "@svar-ui/trial-gantt-store": "^2.7.0",
+    "@svar-ui/trial-react-gantt": "^2.7.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
   },
   "devDependencies": {
-    "@types/react": "19.2.15",
-    "@types/react-dom": "19.2.3",
-    "@vitejs/plugin-react": "6.0.2",
-    "vite": "8.0.14"
+    "@types/react": "^19.2.16",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.2",
+    "vite": "^8.0.16"
   }
 }

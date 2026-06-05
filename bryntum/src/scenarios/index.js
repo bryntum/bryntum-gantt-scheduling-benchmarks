@@ -155,6 +155,10 @@ function toBryntumScenario(logicalScenario) {
         description : logicalScenario.description,
         manualSteps : logicalScenario.manualSteps,
         view        : logicalScenario.view,
+        // Resource scenarios show the resources column + utilization view below
+        showResourceUtilization : Boolean(logicalScenario.bryntum?.resources?.length),
+        // Inactive-tasks scenario shows the Inactive checkbox column
+        showInactiveColumn : Boolean(logicalScenario.bryntum?.inactiveColumn),
         ganttProps  : {
             ...(logicalScenario.criticalPath
                 ? {

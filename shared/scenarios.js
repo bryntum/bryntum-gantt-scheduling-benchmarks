@@ -189,7 +189,7 @@ const rawComparisonScenarios = [
         id   : 'resource-calendar',
         name : 'Resource calendar (Wednesday off)',
         description :
-      'Same task assigned to Alex. Bryntum intersects the project calendar with Alex having Wednesday off; SVAR has no per-resource calendar.',
+      'Backend feature assigned to Alex (Wednesdays off), Integrate feature to Sam. Bryntum intersects the project calendar with Alex\'s; SVAR\'s resource calendars only shade the load view, so the task bar ignores them.',
         calendar : 'business',
         tasks    : [
             { id : 1, name : 'Backend feature', start : '2026-08-03T09:00', duration : 3 },
@@ -197,9 +197,30 @@ const rawComparisonScenarios = [
         ],
         links   : [{ id : 1, from : 1, to : 2, type : dependencyTypes.FS }],
         bryntum : {
-            calendars   : ['no-wednesdays'],
-            resources   : [{ id : 1, name : 'Alex', calendar : 'no-wednesdays' }],
-            assignments : [{ id : 1, event : 1, resource : 1, units : 100 }]
+            calendars : ['no-wednesdays'],
+            resources : [
+                { id : 1, name : 'Alex', calendar : 'no-wednesdays' },
+                { id : 2, name : 'Sam' }
+            ],
+            assignments : [
+                { id : 1, event : 1, resource : 1, units : 100 },
+                { id : 2, event : 2, resource : 2, units : 100 }
+            ]
+        },
+        svar : {
+            calendars : [{
+                id        : 'wedoff',
+                name      : 'Mon-Fri minus Wednesday',
+                weekHours : { monday : 8, tuesday : 8, wednesday : 0, thursday : 8, friday : 8, saturday : 0, sunday : 0 }
+            }],
+            resources : [
+                { id : 1, name : 'Alex', calendar : 'wedoff' },
+                { id : 2, name : 'Sam' }
+            ],
+            assignments : [
+                { id : 1, task : 1, resource : 1, units : 100 },
+                { id : 2, task : 2, resource : 2, units : 100 }
+            ]
         },
         manualSteps : ['No edit needed. Check if "Backend feature" skips Wednesday - it ends on the 6th']
     },
@@ -310,7 +331,46 @@ const rawComparisonScenarios = [
             ],
             assignments : [{ id : 1, event : 1, resource : 1, units : 100 }]
         },
+        svar : {
+            calendars : [{
+                id        : 'half-day',
+                name      : 'Mon-Fri half days',
+                weekHours : { monday : 4, tuesday : 4, wednesday : 4, thursday : 4, friday : 4, saturday : 0, sunday : 0 }
+            }],
+            resources : [
+                { id : 1, name : 'Alex', calendar : 'half-day' },
+                { id : 2, name : 'Sam', calendar : 'half-day' }
+            ],
+            assignments : [{ id : 1, task : 1, resource : 1, units : 100 }]
+        },
         manualSteps : ['Open "Fixed-effort implementation" and assign Sam as a second resource. Watch whether the bar shortens.']
+    },
+    {
+        id   : 'inactive-tasks',
+        name : 'Inactive tasks',
+        description :
+      'Same Spec → Build → Review chain. Bryntum makes "Build" inactive: it keeps its bar and dates but stops pushing "Review". SVAR\'s nearest concept, unscheduling, strips "Build"\'s dates and hides its bar.',
+        tasks : [
+            { id : 1, name : 'Spec', start : '2026-08-03T09:00', duration : 2 },
+            { id : 2, name : 'Build', start : '2026-08-05T09:00', duration : 3 },
+            {
+                id             : 3,
+                name           : 'Review',
+                start          : '2026-08-10T09:00',
+                duration       : 2,
+                // Review has an incoming dependency, so autoSetConstraints won't pin
+                // it; this floor keeps it at Aug 10 when Build stops driving it.
+                constraintType : 'startnoearlierthan',
+                constraintDate : '2026-08-10T09:00'
+            }
+        ],
+        links : [
+            { id : 1, from : 1, to : 2, type : dependencyTypes.FS },
+            { id : 2, from : 2, to : 3, type : dependencyTypes.FS }
+        ],
+        bryntum     : { inactiveColumn : true },
+        svar        : { unscheduledTasks : true },
+        manualSteps : ['Bryntum: drag "Build" two working days later - "Review" is pushed. Tick the Inactive checkbox on "Build" - "Review" returns to its Aug 10 floor, and dragging "Build" no longer moves it while "Build" keeps its bar and dates. SVAR: select "Build" and click Unschedule in the editor - "Build" loses its dates and disappears from the chart.']
     }
 ];
 

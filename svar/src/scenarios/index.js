@@ -1,4 +1,4 @@
-import { Calendar } from '@svar-ui/trial-gantt-store';
+import { createCalendar } from '@svar-ui/trial-gantt-store';
 import { comparisonScenarios, projectStart } from '../../../shared/scenarios.js';
 
 const svarLinkTypes = {
@@ -8,7 +8,10 @@ const svarLinkTypes = {
     FF : 'e2e'
 };
 
-const businessCalendar = new Calendar({
+// 2.7: the Calendar class is no longer exported from the store package. The
+// Gantt calendar prop now takes a plain config object; createCalendar() builds
+// the same Calendar instance for working-time date math (addWorkingDays etc.).
+const businessCalendarConfig = {
     weekHours : {
         monday    : 8,
         tuesday   : 8,
@@ -18,11 +21,11 @@ const businessCalendar = new Calendar({
         saturday  : 0,
         sunday    : 0
     }
-});
+};
 
 // SVAR cannot express 09:00-13:00 / 14:00-18:00 intervals. This intentionally
 // keeps the same 8h/day total without the lunch-break structure.
-const lunchTotalHoursCalendar = new Calendar({
+const lunchTotalHoursCalendarConfig = {
     weekHours : {
         monday    : 8,
         tuesday   : 8,
@@ -32,7 +35,10 @@ const lunchTotalHoursCalendar = new Calendar({
         saturday  : 0,
         sunday    : 0
     }
-});
+};
+
+const businessCalendar = createCalendar(businessCalendarConfig);
+const lunchTotalHoursCalendar = createCalendar(lunchTotalHoursCalendarConfig);
 
 const dayScales = [
     { unit : 'month', step : 1, format : '%F %Y' },
@@ -96,7 +102,10 @@ function toSvarLink(link) {
 
 function toSvarScenario(logicalScenario) {
     const isHourView = logicalScenario.view === 'hour';
-    const calendar = logicalScenario.calendar === 'lunch' ? lunchTotalHoursCalendar : businessCalendar;
+    const isLunch = logicalScenario.calendar === 'lunch';
+    // Calendar instance for date math; plain config for the Gantt calendar prop (2.7 contract)
+    const calendar = isLunch ? lunchTotalHoursCalendar : businessCalendar;
+    const calendarConfig = isLunch ? lunchTotalHoursCalendarConfig : businessCalendarConfig;
 
     return {
         id           : logicalScenario.id,
@@ -111,7 +120,7 @@ function toSvarScenario(logicalScenario) {
         // collapses the hour-scale bar and blocks dragging. Without a calendar the
         // scheduler does plain wall-clock hour math (11:00 + 6h = 17:00), which is
         // the same honest result: one hour before Bryntum's lunch-aware 18:00.
-        calendar     : isHourView ? undefined : calendar,
+        calendar     : isHourView ? undefined : calendarConfig,
         criticalPath : logicalScenario.criticalPath ? { type : logicalScenario.criticalPathMode || 'strict' } : undefined,
         start        : toDate(projectStart),
         end          : toDate(logicalScenario.projectEnd || '2026-08-28T17:00'),
@@ -120,7 +129,15 @@ function toSvarScenario(logicalScenario) {
         durationUnit : logicalScenario.durationUnit || 'day',
         lengthUnit   : isHourView ? 'hour' : 'day',
         scales       : isHourView ? hourScales : dayScales,
-        cellWidth    : logicalScenario.cellWidth || 100
+        cellWidth    : logicalScenario.cellWidth || 100,
+        // Resource-calendar scenario: SVAR resources/assignments + named calendar
+        // registry so the resource-load view can show the day off the scheduler ignores
+        resources    : logicalScenario.svar?.resources,
+        assignments  : logicalScenario.svar?.assignments,
+        calendars    : logicalScenario.svar?.calendars,
+        // Inactive-tasks scenario: SVAR's nearest concept is unscheduled tasks;
+        // enabling this adds the Schedule/Unschedule toggle to the editor
+        unscheduledTasks : logicalScenario.svar?.unscheduledTasks
     };
 }
 

@@ -47,7 +47,7 @@ function App() {
         </span>
       </div>
       <Willow>
-        <GanttChart scenario={scenario} />
+        <GanttChart key={scenario.id} scenario={scenario} />
       </Willow>
     </>
   );
