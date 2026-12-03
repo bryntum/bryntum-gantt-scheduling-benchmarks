@@ -16,7 +16,8 @@ const expectedScenarioIds = [
   'critical-path',
   'conflict',
   'lunch-break',
-  'effort-driven'
+  'effort-driven',
+  'inactive-tasks'
 ];
 
 const expectedDependencyTypes = new Set(Object.values(dependencyTypes));
@@ -154,4 +155,4 @@ assertSharedScenarioShape();
 assertBryntumAdapter();
 assertSvarAdapter();
 
-console.log('Verified 13 shared scenarios, Bryntum adapter, and SVAR adapter.');
+console.log('Verified 14 shared scenarios, Bryntum adapter, and SVAR adapter.');

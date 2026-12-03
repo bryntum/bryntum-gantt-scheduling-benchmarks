@@ -65,4 +65,4 @@ There's a dropdown menu in each app's header that let's you select the schedulin
 
 ## Trial package note
 
-Trial packages are used for both React Gantt libraries.
+The Bryntum app uses Bryntum Gantt 8 Enterprise (`@bryntum/gantt-react-enterprise`) from the public npm registry. Without a license key it runs as a fully functional 14-day trial. The SVAR app uses the SVAR trial packages.
