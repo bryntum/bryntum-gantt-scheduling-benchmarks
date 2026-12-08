@@ -1,7 +1,7 @@
 @import "@bryntum/core-enterprise/fontawesome/css/fontawesome.css";
 @import "@bryntum/core-enterprise/fontawesome/css/solid.css";
 @import "@bryntum/gantt-enterprise/gantt.css";
-@import "@bryntum/gantt-enterprise/svalbard-light.css";
+@import "@bryntum/gantt-enterprise/svalbard.css";
 
 body, html {
   height: 100%;

@@ -3,7 +3,7 @@ import { ProjectModel } from '@bryntum/gantt-enterprise';
 import { BryntumGantt } from '@bryntum/gantt-react-enterprise';
 import { BryntumResourceUtilization } from '@bryntum/scheduler-react-enterprise';
 import '@bryntum/gantt-enterprise/gantt.css';
-import '@bryntum/gantt-enterprise/svalbard-light.css';
+import '@bryntum/gantt-enterprise/svalbard.css';
 
 const taskNameColumnWidth = 350;
 const resourcesColumnWidth = 120;
